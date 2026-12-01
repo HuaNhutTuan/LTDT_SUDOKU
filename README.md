@@ -56,10 +56,10 @@ Dự án được tổ chức theo đúng quy chuẩn 3 thư mục nộp đồ �
 ```text
 LTDT_SUDOKU/
 ├── Document/                                   # THƯ MỤC 1: TÀI LIỆU BÁO CÁO, SLIDE, HƯỚNG DẪN & VIDEO
-│   ├── Bao_Cao_Tieu_Luan_Sudoku_To_Mau_Do_Thi_Theo_Mau_Chuan.docx  # Báo cáo tiểu luận Word chính thức
-│   ├── Bao_Cao_Tieu_Luan_Chinh_Thuc.md         # Bản tóm tắt nội dung báo cáo dạng Markdown
-│   ├── DoAn_Sudoku_ToMauDoThi_TongHop_5ThanhVien.pptx              # Slide thuyết trình (29 slides)
-│   ├── KichBan_ThuyetTrinh_TongHop_5ThanhVien.docx                 # Kịch bản thuyết trình chi tiết 5 thành viên
+│   ├── Bao_Cao_Tieu_Luan_Sudoku_To_Mau_Do_Thi.docx  # Báo cáo tiểu luận Word chính thức
+│   ├── Bao_Cao_Tieu_Luan_Tom_Tat.md            # Bản tóm tắt nội dung báo cáo dạng Markdown
+│   ├── Slide_Thuyet_Trinh_Sudoku_To_Mau_Do_Thi.pptx # Slide thuyết trình (29 slides)
+│   ├── Kich_Ban_Thuyet_Trinh_Nhom.docx         # Kịch bản thuyết trình chi tiết 5 thành viên
 │   ├── Huong_Dan_Su_Dung_GUI.md                # Tài liệu hướng dẫn cài đặt & sử dụng phần mềm
 │   └── Video_Thuyet_Trinh.md                   # Liên kết & mô tả Video thuyết trình nhóm
 │
