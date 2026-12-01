@@ -33,7 +33,27 @@ $RECYCLE.BIN/
 *.log
 plan_text.txt
 
-# Documentation & Reports (Excluded from code repository)
-Document/
-*.docx
+# Large media (>100MB GitHub limit) & local slide/video workspace
+*.mp4
+VID DEMO/
 
+# Internal draft notes & generator/scratch files (kept local only)
+Document/Bao_Cao_Google_Docs_Sync.md
+Document/Khao_Sat_Chuc_Nang_Web_Sudoku.md
+Document/Luu_Y_Do_An_Cuoi_Ky_Va_San_Pham_Thuc_Te.md
+Document/Noi_Dung_Bao_Cao_Chuong_4_Thuc_Nghiem.md
+Document/Noi_Dung_Bao_Cao_Phan_Mo_Dau_Va_Chuong_2.md
+Document/Slide_Thuyet_Trinh_Thanh_Vien_5.md
+Document/generate_report.py
+Document/extracted_images/
+Document/qr_codes/
+build_master_pptx.py
+build_master_script_docx.py
+generate_all_29_slides.py
+generate_app_assets.py
+dump_p*.json
+transcript_panel.json
+yt_initial_data.json
+yt_page.html
+test_*.pptx
+test_plot.png
