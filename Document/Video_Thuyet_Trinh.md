@@ -29,5 +29,4 @@
 ## 3. Tài liệu thuyết trình đi kèm trong thư mục `Document/`
 
 - **Slide trình chiếu (29 slides):** [Slide_Thuyet_Trinh_Sudoku_To_Mau_Do_Thi.pptx](./Slide_Thuyet_Trinh_Sudoku_To_Mau_Do_Thi.pptx)
-- **Kịch bản thuyết trình chi tiết:** [Kich_Ban_Thuyet_Trinh_Nhom.docx](./Kich_Ban_Thuyet_Trinh_Nhom.docx)
 - **Báo cáo tiểu luận chính thức:** [Bao_Cao_Tieu_Luan_Sudoku_To_Mau_Do_Thi.docx](./Bao_Cao_Tieu_Luan_Sudoku_To_Mau_Do_Thi.docx)

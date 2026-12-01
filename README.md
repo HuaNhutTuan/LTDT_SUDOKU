@@ -59,7 +59,6 @@ LTDT_SUDOKU/
 │   ├── Bao_Cao_Tieu_Luan_Sudoku_To_Mau_Do_Thi.docx  # Báo cáo tiểu luận Word chính thức
 │   ├── Bao_Cao_Tieu_Luan_Tom_Tat.md            # Bản tóm tắt nội dung báo cáo dạng Markdown
 │   ├── Slide_Thuyet_Trinh_Sudoku_To_Mau_Do_Thi.pptx # Slide thuyết trình (29 slides)
-│   ├── Kich_Ban_Thuyet_Trinh_Nhom.docx         # Kịch bản thuyết trình chi tiết 5 thành viên
 │   ├── Huong_Dan_Su_Dung_GUI.md                # Tài liệu hướng dẫn cài đặt & sử dụng phần mềm
 │   └── Video_Thuyet_Trinh.md                   # Liên kết & mô tả Video thuyết trình nhóm
 │
