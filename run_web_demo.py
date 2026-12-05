@@ -1,27 +1,69 @@
 """
-Tập lệnh mở giao diện Web Demo tương tác đồ án Sudoku Tô màu đồ thị.
-Khoa CNTT - Trường ĐH Sư Phạm TP.HCM.
+Khởi chạy Website Sudoku Graph Lab & Game (Tương thích Máy tính & Điện thoại).
+Hỗ trợ chạy máy chủ HTTP nội bộ để truy cập trên cả PC (localhost) và Điện thoại cùng mạng Wi-Fi,
+hoặc mở trực tiếp tệp index.html độc lập (chuẩn GitHub Pages).
 """
 
 import os
 import sys
+import socket
 import webbrowser
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-def main():
+
+def get_lan_ip() -> str:
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            return s.getsockname()[0]
+    except Exception:
+        return "127.0.0.1"
+
+
+def find_free_port(preferred: int = 8000) -> int:
+    for port in range(preferred, preferred + 20):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("127.0.0.1", port)) != 0:
+                return port
+    return 0
+
+
+def main() -> None:
     root_dir = os.path.dirname(os.path.abspath(__file__))
-    web_demo_path = os.path.join(root_dir, "Release", "web_demo", "index.html")
-    
-    if not os.path.exists(web_demo_path):
-        print(f"Lỗi: Không tìm thấy file {web_demo_path}")
+    index_path = os.path.join(root_dir, "index.html")
+
+    if not os.path.exists(index_path):
+        print(f"Lỗi: Không tìm thấy tệp {index_path}")
         sys.exit(1)
-        
-    print("=" * 70)
-    print("  ĐỒ ÁN LÝ THUYẾT ĐỒ THỊ VÀ ỨNG DỤNG - KHOA CNTT - HCMUE")
-    print("  KHỞI CHẠY SẢN PHẨM WEB DEMO TÔ MÀU ĐỒ THỊ SUDOKU")
-    print("=" * 70)
-    print(f"Đang mở tệp: {web_demo_path}")
-    webbrowser.open(f"file:///{os.path.abspath(web_demo_path)}")
-    print("Đã mở giao diện trên trình duyệt mặc định thành công!")
+
+    if "--file" in sys.argv:
+        webbrowser.open(f"file:///{os.path.abspath(index_path)}")
+        return
+
+    port = find_free_port(8000)
+    lan_ip = get_lan_ip()
+    handler = partial(SimpleHTTPRequestHandler, directory=root_dir)
+    server = ThreadingHTTPServer(("0.0.0.0", port), handler)
+
+    local_url = f"http://localhost:{port}"
+    mobile_url = f"http://{lan_ip}:{port}"
+
+    print("=" * 72)
+    print("  SUDOKU GRAPH LAB & GAME - WEBSITE MÁY TÍNH & ĐIỆN THOẠI")
+    print("=" * 72)
+    print(f"  [Máy tính PC]   : {local_url}")
+    print(f"  [Điện thoại LAN]: {mobile_url}  (cùng mạng Wi-Fi)")
+    print("  Nhấn Ctrl+C để dừng máy chủ.")
+    print("=" * 72)
+
+    webbrowser.open(local_url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nĐã dừng máy chủ Website.")
+        server.server_close()
+
 
 if __name__ == "__main__":
     main()

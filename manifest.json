@@ -1,0 +1,10 @@
+{
+  "name": "Sudoku Graph Lab & Game - HCMUE",
+  "short_name": "Sudoku DSATUR",
+  "description": "Website Giải và Sáng tạo Sudoku ứng dụng Thuật toán Tô màu Đồ thị (DSATUR, Welsh-Powell, Backtracking)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary"
+}

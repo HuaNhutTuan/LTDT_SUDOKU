@@ -100,8 +100,18 @@ LTDT_SUDOKU/
 │   ├── run_console.bat                         # Khởi chạy nhanh bản Console minh họa
 │   └── run_benchmark.bat                       # Khởi chạy lại toàn bộ Benchmark 40 đề
 │
+├── index.html                                  # Website chính thức (Main Menu 3 mục, tương thích PC & Điện thoại)
+├── manifest.json                               # Cấu hình Web App (PWA) cho thiết bị di động & máy tính
+├── .nojekyll                                   # Cấu hình triển khai trực tiếp lên GitHub Pages (*.github.io)
+├── web/                                        # Mã nguồn Frontend Website độc lập (HTML5 / CSS3 / JS)
+│   ├── css/styles.css                          # Hệ thống giao diện đáp ứng (Responsive PC & Mobile, Sáng/Tối)
+│   └── js/                                     # Lõi đồ thị, 3 giải thuật, Hướng dẫn tương tác & Cố vấn tạo màn
+│       ├── data.js                             # Kho 40 đề chuẩn & Hệ thống lưu trữ đa hồ sơ người dùng
+│       ├── engine.js                           # SudokuGraph, Welsh-Powell, DSATUR, Backtrack & Feasibility Advisor
+│       ├── guide.js                            # Mục Hướng dẫn chơi & Mô hình đồ thị 20 đỉnh kề tương tác
+│       └── app.js                              # Điều phối Main Menu, 4 Chế độ chơi (có Đua với Máy) & Tự tạo màn
 ├── run_gui.py                                  # Script khởi chạy Desktop GUI từ thư mục gốc
-├── run_web_demo.py                             # Script mở Web Demo từ thư mục gốc
+├── run_web_demo.py                             # Máy chủ khởi chạy nhanh Website cho cả PC & Điện thoại qua Wi-Fi
 └── README.md                                   # Tài liệu giới thiệu & hướng dẫn tổng quan đồ án
 ```
 
@@ -132,9 +142,13 @@ Số liệu trích xuất từ [Release/benchmark_summary.json](Release/benchmar
 
 ## 5. HƯỚNG DẪN CÀI ĐẶT, CHẠY CHƯƠNG TRÌNH & KIỂM THỬ
 
-### Yêu cầu môi trường
-- **Python 3.8+** (mã nguồn sử dụng 100% thư viện chuẩn Python như `tkinter`, `json`, `csv`, `unittest`, không cần cài đặt thêm thư viện bên ngoài).
-- Đối với **Web Demo**, có thể mở trực tiếp trên bất kỳ trình duyệt hiện đại nào mà không cần Python.
+### Yêu cầu môi trường & Triển khai Website (`*.github.io`)
+- **Website Độc lập (PC & Điện thoại):** Hoạt động trực tiếp trên mọi trình duyệt hiện đại hoặc triển khai tự động qua **GitHub Pages** (`Settings` ➔ `Pages` ➔ chọn nhánh `main` và thư mục `/ (root)`). Dữ liệu màn chơi tự tạo và tiến độ của từng người dùng được lưu trữ bền vững trên trình duyệt của người đó, hỗ trợ chia sẻ qua đường dẫn URL (`?shared=...`) và xuất/nhập tệp JSON giữa máy tính và điện thoại.
+- **Main Menu gồm 3 phân khu chính:**
+  1. **Chế độ chơi:** Gồm 4 chế độ (*Giải Sudoku Truyền thống*, *Giải Sudoku áp dụng DSATUR*, *Mô phỏng & So sánh thuật toán*, *Thử thách Đua tốc độ với Máy*).
+  2. **Hướng dẫn chơi:** Giải thích luật chơi, kỹ thuật suy luận Sudoku, bàn cờ đồ thị 20 đỉnh kề tương tác và cách vận hành của Welsh-Powell, DSATUR, Backtracking + Forward Checking.
+  3. **Tự tạo màn chơi:** Kiểm định tính khả thi tự động; khi màn chơi khả thi ($\ge 1$ nghiệm hợp lệ), hiển thị Popup đề xuất cách giảm bớt số nghiệm / tăng độ khó và cho phép người dùng lựa chọn lưu vào Kho cá nhân cho những lần chơi sau.
+- **Python 3.8+** (cho các mô-đun `Source/` và máy chủ nội bộ `run_web_demo.py`, sử dụng 100% thư viện chuẩn Python).
 
 ### Cách 1: Chạy nhanh bằng file thực thi trong `Release/` (Windows)
 - **Desktop GUI (Tkinter):** Click đúp `Release/run_gui.bat`
